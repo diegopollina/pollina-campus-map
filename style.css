@@ -1,53 +1,49 @@
-/* stili generali della pagina */
 body {
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
+  font-family: Verdana, sans-serif;
+  text-align: center;
+  margin: 20px;
   background-color: #f8fafc;
-  margin: 0;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
 }
 
-h1 {
-  color: #0f172a;
+.controls {
   margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
 }
 
-/* stile del contenitore SVG */
-svg {
-  background-color: #ffffff;
-  border: 2px solid #cbd5e1;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  max-width: 100%;
-  height: auto;
-}
-
-/* stile per le etichette di testo degli edifici */
-.label {
+select {
+  padding: 8px 12px;
   font-size: 14px;
-  font-weight: bold;
-  fill: #ffffff;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  pointer-events: none;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+#mappa-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  aspect-ratio: 4 / 3;
+}
+
+#mappa-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #fff;
+  border: 2px solid #334155;
+  border-radius: 8px;
 }
 
 /* =========================================
-   STILI E COLORI DEGLI EDIFICI
+   COLORI E BORDI BASE DEGLI EDIFICI
    ========================================= */
 
-/* Bordo base per tutti gli edifici */
 #layer-edifici rect {
   stroke: #0f172a;
   stroke-width: 3px;
 }
 
-/* Colori di riempimento gestiti via CSS */
 #edificio-uffici rect {
   fill: #1e3a8a;
 }
@@ -73,22 +69,36 @@ svg {
 }
 
 /* =========================================
-   INTERATTIVITÀ E STATO SELEZIONATO
+   INTERATTIVITÀ E SELEZIONE PERCORSO
    ========================================= */
 
-/* Effetto hover su tutti i gruppi edificio */
-#layer-edifici > g {
+#layer-edifici g {
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s;
 }
 
-#layer-edifici > g:hover {
+#layer-edifici g:hover {
   opacity: 0.85;
 }
 
-/* Stile applicato all'edificio SELEZIONATO tramite JS */
-.attivo rect {
-  stroke: #facc15 !important; /* Giallo acceso */
-  stroke-width: 5px !important;
-  filter: drop-shadow(0px 0px 10px #facc15);
+.label {
+  fill: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+/* Evidenziazione simmetrica */
+.selezionato-da rect {
+  fill: #16a34a !important; /* Verde per Partenza */
+  stroke: #052e16;
+  stroke-width: 4px;
+}
+
+.selezionato-a rect {
+  fill: #dc2626 !important; /* Rosso per Destinazione */
+  stroke: #450a0a;
+  stroke-width: 4px;
 }

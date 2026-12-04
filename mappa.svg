@@ -1,0 +1,52 @@
+<svg viewBox="0 0 800 600" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  
+  <g id="layer-terreno">
+    <rect x="0" y="0" width="800" height="600" fill="#7ec850" />
+  </g>
+
+  
+  <g id="layer-percorsi">
+    <rect x="50" y="270" width="700" height="60" fill="#d1d5db" rx="4" />
+    <rect x="180" y="80" width="50" height="440" fill="#d1d5db" rx="4" />
+    <rect x="570" y="80" width="50" height="440" fill="#d1d5db" rx="4" />
+  </g>
+
+  
+  <g id="layer-edifici">
+    
+    <g id="edificio-uffici" onclick="selezionaDaMappa(&#39;edificio-uffici&#39;)">
+      <rect x="70" y="80" width="100" height="140" rx="12" />
+      <text x="120" y="150" class="label">Uffici</text>
+    </g>
+
+    
+    <g id="edificio-aule" onclick="selezionaDaMappa(&#39;edificio-aule&#39;)">
+      <rect x="70" y="380" width="100" height="140" rx="12" />
+      <text x="120" y="450" class="label">Aule</text>
+    </g>
+
+    
+    <g id="edificio-laboratori" onclick="selezionaDaMappa(&#39;edificio-laboratori&#39;)">
+      <rect x="630" y="80" width="100" height="140" rx="12" />
+      <text x="680" y="150" class="label">Laboratori</text>
+    </g>
+
+    
+    <g id="edificio-mensa" onclick="selezionaDaMappa(&#39;edificio-mensa&#39;)">
+      <rect x="240" y="180" width="140" height="80" rx="12" />
+      <text x="310" y="220" class="label">Mensa</text>
+    </g>
+
+    
+    <g id="edificio-palestra" onclick="selezionaDaMappa(&#39;edificio-palestra&#39;)">
+      <rect x="630" y="380" width="100" height="140" rx="12" />
+      <text x="680" y="450" class="label">Palestra</text>
+    </g>
+
+    
+    <g id="edificio-biblioteca" onclick="selezionaDaMappa(&#39;edificio-biblioteca&#39;)">
+      <rect x="330" y="360" width="140" height="120" rx="12" />
+      <text x="400" y="420" class="label">Biblioteca</text>
+    </g>
+  </g>
+</svg>
