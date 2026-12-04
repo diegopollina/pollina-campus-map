@@ -102,3 +102,12 @@ select {
   stroke: #450a0a;
   stroke-width: 4px;
 }
+
+/* =========================================
+   VISIBILITÀ DEGLI SNODI E DEI PERCORSI
+   ========================================= */
+
+/* Regola per mostrare/nascondere gli snodi di calcolo */
+#layer-snodi {
+  display: none; 
+}
