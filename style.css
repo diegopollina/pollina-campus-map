@@ -36,3 +36,45 @@ svg {
   dominant-baseline: middle;
   pointer-events: none;
 }
+
+/* =========================================
+   NUOVI STILI PER GLI EDIFICI
+   ========================================= */
+
+/* Aggiungiamo un bordo personalizzato a tutti gli edifici */
+#layer-edifici rect {
+  stroke: #0f172a;       /* Bordo scuro */
+  stroke-width: 3px;     /* Spessore del bordo */
+  transition: opacity 0.2s ease;
+}
+
+/* Effetto interattivo: si illuminano se ci passi sopra */
+#layer-edifici rect:hover {
+  opacity: 0.85;
+  cursor: pointer;
+}
+
+/* Colori di riempimento gestiti via CSS invece che in HTML */
+#edificio-uffici rect {
+  fill: #1e3a8a;
+}
+
+#edificio-aule rect {
+  fill: #2563eb;
+}
+
+#edificio-laboratori rect {
+  fill: #7c3aed;
+}
+
+#edificio-mensa rect {
+  fill: #ea580c;
+}
+
+#edificio-palestra rect {
+  fill: #dc2626;
+}
+
+#edificio-biblioteca rect {
+  fill: #10b981; /* Verde smeraldo per distinguerla dal resto */
+}
