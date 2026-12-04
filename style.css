@@ -38,23 +38,16 @@ svg {
 }
 
 /* =========================================
-   NUOVI STILI PER GLI EDIFICI
+   STILI E COLORI DEGLI EDIFICI
    ========================================= */
 
-/* Aggiungiamo un bordo personalizzato a tutti gli edifici */
+/* Bordo base per tutti gli edifici */
 #layer-edifici rect {
-  stroke: #0f172a;       /* Bordo scuro */
-  stroke-width: 3px;     /* Spessore del bordo */
-  transition: opacity 0.2s ease;
+  stroke: #0f172a;
+  stroke-width: 3px;
 }
 
-/* Effetto interattivo: si illuminano se ci passi sopra */
-#layer-edifici rect:hover {
-  opacity: 0.85;
-  cursor: pointer;
-}
-
-/* Colori di riempimento gestiti via CSS invece che in HTML */
+/* Colori di riempimento gestiti via CSS */
 #edificio-uffici rect {
   fill: #1e3a8a;
 }
@@ -76,5 +69,26 @@ svg {
 }
 
 #edificio-biblioteca rect {
-  fill: #10b981; /* Verde smeraldo per distinguerla dal resto */
+  fill: #10b981;
+}
+
+/* =========================================
+   INTERATTIVITÀ E STATO SELEZIONATO
+   ========================================= */
+
+/* Effetto hover su tutti i gruppi edificio */
+#layer-edifici > g {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+#layer-edifici > g:hover {
+  opacity: 0.85;
+}
+
+/* Stile applicato all'edificio SELEZIONATO tramite JS */
+.attivo rect {
+  stroke: #facc15 !important; /* Giallo acceso */
+  stroke-width: 5px !important;
+  filter: drop-shadow(0px 0px 10px #facc15);
 }
