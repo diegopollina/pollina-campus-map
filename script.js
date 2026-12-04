@@ -1,3 +1,7 @@
+// =========================================
+// INIZIALIZZAZIONE E CARICAMENTO
+// =========================================
+
 document.addEventListener("DOMContentLoaded", () => {
   caricaMappaSVG();
   caricaLocaliJSON();
@@ -21,21 +25,44 @@ async function caricaLocaliJSON() {
   });
 }
 
-function aggiornaEvidenziazione() {
-  const idDa = document.getElementById("select-da").value;
-  const idA = document.getElementById("select-a").value;
+// =========================================
+// LOGICA DI SELEZIONE E INTERFACCIA
+// =========================================
 
-  // Rimuove eventuali evidenziazioni precedenti
-  document.querySelectorAll("#layer-edifici g").forEach(edificio => {
-    edificio.classList.remove("selezionato-da", "selezionato-a");
-  });
+async function aggiornaEvidenziazione() {
+  rimuoviSelezioniPrecedenti();
 
-  // Applica le nuove classi simmetriche
-  if (idDa) {
-    document.getElementById(idDa)?.classList.add("selezionato-da");
-  }
-  if (idA) {
-    document.getElementById(idA)?.classList.add("selezionato-a");
+  const idPartenza = document.getElementById("select-da").value;
+  const idDestinazione = document.getElementById("select-a").value;
+
+  if (idPartenza) document.getElementById(idPartenza)?.classList.add("attivo-partenza");
+  if (idDestinazione) document.getElementById(idDestinazione)?.classList.add("attivo-destinazione");
+
+  const pannelloInfo = document.getElementById("pannello-info");
+
+  if (idPartenza && idDestinazione && idPartenza !== idDestinazione) {
+    try {
+      const risposta = await fetch("grafo.json");
+      const grafo = await risposta.json();
+
+      const risultato = calcolaDijkstra(grafo, idPartenza, idDestinazione);
+
+      if (risultato.nodi.length > 0) {
+        disegnaPercorsoAnimato(risultato.nodi);
+        
+        // Aggiornamento informazioni a schermo
+        const distanzaMetri = risultato.distanza;
+        const tempoMinuti = Math.ceil(distanzaMetri / 60); 
+
+        document.getElementById("info-distanza").innerText = distanzaMetri;
+        document.getElementById("info-tempo").innerText = tempoMinuti;
+        pannelloInfo.style.display = "block";
+      }
+    } catch (errore) {
+      console.error("Errore nel calcolo del percorso:", errore);
+    }
+  } else {
+    pannelloInfo.style.display = "none";
   }
 }
 
@@ -48,10 +75,127 @@ function selezionaDaMappa(idEdificio) {
   } else if (!selectA.value && selectDa.value !== idEdificio) {
     selectA.value = idEdificio;
   } else {
-    // Se entrambi sono già selezionati o clicco lo stesso, resetta
     selectDa.value = idEdificio;
     selectA.value = "";
   }
 
   aggiornaEvidenziazione();
+}
+
+function resetMappa() {
+  document.getElementById("select-da").value = "";
+  document.getElementById("select-a").value = "";
+  document.getElementById("pannello-info").style.display = "none";
+  rimuoviSelezioniPrecedenti();
+}
+
+// =========================================
+// MOTORE DI RICERCA (DIJKSTRA)
+// =========================================
+
+function calcolaDijkstra(grafo, nodoPartenza, nodoArrivo) {
+  const distanze = {};
+  const precedenti = {};
+  const nonVisitati = new Set(Object.keys(grafo));
+
+  for (let nodo in grafo) {
+    distanze[nodo] = Infinity;
+    precedenti[nodo] = null;
+  }
+  distanze[nodoPartenza] = 0;
+
+  while (nonVisitati.size > 0) {
+    let nodoCorrente = null;
+    let distanzaMinima = Infinity;
+
+    for (let nodo of nonVisitati) {
+      if (distanze[nodo] < distanzaMinima) {
+        distanzaMinima = distanze[nodo];
+        nodoCorrente = nodo;
+      }
+    }
+
+    if (nodoCorrente === null || nodoCorrente === nodoArrivo) break;
+
+    nonVisitati.delete(nodoCorrente);
+
+    for (let vicino in grafo[nodoCorrente]) {
+      let nuovaDistanza = distanze[nodoCorrente] + grafo[nodoCorrente][vicino];
+      if (nuovaDistanza < distanze[vicino]) {
+        distanze[vicino] = nuovaDistanza;
+        precedenti[vicino] = nodoCorrente;
+      }
+    }
+  }
+
+  const percorso = [];
+  let nodoAttuale = nodoArrivo;
+  while (nodoAttuale) {
+    percorso.unshift(nodoAttuale);
+    nodoAttuale = precedenti[nodoAttuale];
+  }
+
+  if (percorso[0] === nodoPartenza) {
+    return {
+      nodi: percorso,
+      distanza: distanze[nodoArrivo]
+    };
+  } else {
+    return { nodi: [], distanza: 0 };
+  }
+}
+
+// =========================================
+// DISEGNO E GEOMETRIA SVG
+// =========================================
+
+function ottieniCoordinateNodo(idNodo) {
+  const elemento = document.getElementById(idNodo);
+  if (!elemento) return null;
+
+  if (elemento.tagName.toLowerCase() === "circle") {
+    return `${elemento.getAttribute("cx")},${elemento.getAttribute("cy")}`;
+  }
+
+  const rect = elemento.querySelector("rect") || elemento;
+  const x = parseFloat(rect.getAttribute("x")) + parseFloat(rect.getAttribute("width")) / 2;
+  const y = parseFloat(rect.getAttribute("y")) + parseFloat(rect.getAttribute("height")) / 2;
+
+  return `${x},${y}`;
+}
+
+function disegnaPercorsoAnimato(nodi) {
+  const svgRoot = document.querySelector("#mappa-container svg");
+  if (!svgRoot) return;
+
+  const puntiStringa = nodi
+    .map(id => ottieniCoordinateNodo(id))
+    .filter(Boolean)
+    .join(" ");
+
+  if (puntiStringa) {
+    const gDinamico = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    gDinamico.id = "layer-percorso-dinamico";
+
+    const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    polyline.setAttribute("points", puntiStringa);
+    polyline.setAttribute("class", "percorso-animato"); // Applica l'effetto serpentina
+
+    gDinamico.appendChild(polyline);
+
+    // Inseriamo la polilinea sotto il layer degli edifici per non coprire il testo
+    const layerEdifici = svgRoot.querySelector("#layer-edifici");
+    if (layerEdifici) {
+      svgRoot.insertBefore(gDinamico, layerEdifici);
+    } else {
+      svgRoot.appendChild(gDinamico);
+    }
+  }
+}
+
+function rimuoviSelezioniPrecedenti() {
+  document.querySelectorAll(".attivo-destinazione, .attivo-partenza").forEach(el => {
+    el.classList.remove("attivo-destinazione", "attivo-partenza");
+  });
+  document.querySelector("#layer-percorso-dinamico")?.remove();
 }

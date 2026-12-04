@@ -91,13 +91,14 @@ select {
 }
 
 /* Evidenziazione simmetrica */
-.selezionato-da rect {
+/* Evidenziazione simmetrica */
+.attivo-partenza rect {
   fill: #16a34a !important; /* Verde per Partenza */
   stroke: #052e16;
   stroke-width: 4px;
 }
 
-.selezionato-a rect {
+.attivo-destinazione rect {
   fill: #dc2626 !important; /* Rosso per Destinazione */
   stroke: #450a0a;
   stroke-width: 4px;
@@ -110,4 +111,25 @@ select {
 /* Regola per mostrare/nascondere gli snodi di calcolo */
 #layer-snodi {
   display: none; 
+}
+
+/* Stile per la linea del percorso dinamico (Serpentina in movimento) */
+.percorso-animato {
+  fill: none;
+  stroke: #0284c7;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 12, 12;
+  animation: serpentina 1s linear infinite;
+  filter: drop-shadow(0px 0px 6px rgba(2, 132, 199, 0.6));
+}
+
+@keyframes serpentina {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }

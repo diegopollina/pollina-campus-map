@@ -10,7 +10,7 @@
   <body>
     <h1>🗺️ Calcolo Percorso Campus</h1>
 
-    <!-- Nuovo div "controls" per selezionare Partenza e Destinazione -->
+    <!-- Div "controls" per selezionare Partenza, Destinazione e resettare -->
     <div class="controls">
       <select id="select-da" onchange="aggiornaEvidenziazione()">
         <option value="">-- Partenza --</option>
@@ -19,12 +19,22 @@
       <select id="select-a" onchange="aggiornaEvidenziazione()">
         <option value="">-- Destinazione --</option>
       </select>
+
+      <!-- NUOVO: Pulsante Reset -->
+      <button onclick="resetMappa()" style="padding: 8px 16px; font-size: 14px; border-radius: 6px; border: none; background-color: #ef4444; color: white; cursor: pointer; font-weight: bold;">
+        Pulisci Mappa 🗑️
+      </button>
     </div>
 
-    <!-- Nuovo div in cui verrà caricata la mappa SVG esterna tramite JS -->
+    <!-- Pannello per mostrare Distanza e Tempo -->
+    <div id="pannello-info" style="display: none; text-align: center; margin-bottom: 20px; font-weight: bold; color: #1e293b;">
+      📏 Distanza: <span id="info-distanza">0</span> m | ⏱️ Tempo a piedi: <span id="info-tempo">0</span> min
+    </div>
+
+    <!-- Div in cui verrà caricata la mappa SVG esterna tramite JS -->
     <div id="mappa-container"></div>
 
-    <!-- Collegamento al file JavaScript esterno -->
+    <!-- Collegamento al file JavaScript esterno (spostato in fondo per caricare prima l'interfaccia) -->
     <script src="script.js"></script>
   </body>
 </html>
