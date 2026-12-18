@@ -199,3 +199,13 @@ function rimuoviSelezioniPrecedenti() {
   });
   document.querySelector("#layer-percorso-dinamico")?.remove();
 }
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register('./sw.js', { scope: './' });
+    } catch (errore) {
+      console.error('Registrazione Service Worker fallita:', errore);
+    }
+  });
+}
